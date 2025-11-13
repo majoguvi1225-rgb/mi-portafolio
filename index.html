@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Interactivo</title>
+  <link rel="stylesheet" href="./src/css/style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  
+  <!-- Fuente elegante -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+  
+</head>
+<body>
+
+  <!-- Título bonito -->
+  <h1>Mi Portafolio Interactivo</h1>
+<p class="instrucciones">
+  🌟 ¡Bienvenido a mi portafolio interactivo! 🌟<br>
+  Haz <strong>click en la caja de regalo</strong> para descubrir los sobres.<br>
+  Cada sobre contiene una parte diferente de mi portafolio: proyectos, habilidades, perfil, educación y méritos.<br>
+  <em>Haz click en un sobre para mirar toda la informacion que hay dentro de el ✨</em>
+</p>
+
+<div class="magia"></div> <!-- ✨ Contenedor de partículas mágicas -->
+  <!-- Caja -->
+  <model-viewer id="caja"
+    src="./src/models/gltf/caja.glb"
+    alt="Caja de regalos"
+    ar
+    camera-controls touch-action="pan-y"
+    style="position:absolute; width:300px; height:300px; left:50%; top:75%; transform:translate(-50%,-50%); cursor:pointer;">
+  </model-viewer>
+
+  <!-- Sobres -->
+  <model-viewer id="sobre1" src="./src/models/gltf/sobre1.glb" style="position:absolute; width:120px; height:120px; display:none;"></model-viewer>
+  <model-viewer id="sobre2" src="./src/models/gltf/sobre2.glb" style="position:absolute; width:120px; height:120px; display:none;"></model-viewer>
+  <model-viewer id="sobre3" src="./src/models/gltf/sobre3.glb" style="position:absolute; width:120px; height:120px; display:none;"></model-viewer>
+  <model-viewer id="sobre4" src="./src/models/gltf/sobre4.glb" style="position:absolute; width:120px; height:120px; display:none;"></model-viewer>
+  <model-viewer id="sobre5" src="./src/models/gltf/sobre5.glb" style="position:absolute; width:120px; height:120px; display:none;"></model-viewer>
+
+  <script src="./src/js/main.js"></script>
+</body>
+</html>

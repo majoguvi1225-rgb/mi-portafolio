@@ -1,0 +1,264 @@
+/* 🌸 ======== BASE ======== 🌸 */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ffe4f4 0%, #ffcfe9 50%, #ffe4f4 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+}
+
+/* 🌟 Fondo animado con estrellitas */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  animation: twinkle 6s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(1); }
+  to { opacity: 0.4; transform: scale(1.05); }
+}
+
+/* 🌈 ======== TÍTULO ======== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 4rem;
+  color: #cf075a;
+  text-shadow: 3px 3px 8px rgba(255, 150, 200, 0.6);
+  margin-top: 25px;
+  letter-spacing: 3px;
+  animation: fadeInTitle 2s ease-in-out, shimmer 3s infinite alternate;
+}
+
+@keyframes fadeInTitle {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { text-shadow: 0 0 8px rgba(255, 180, 220, 0.5); }
+  to { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+}
+
+/* 💌 ======== INSTRUCCIONES ======== */
+.instrucciones {
+  font-size: 1.15rem;
+  color: #7a285a;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 15px 25px;
+  width: 80%;
+  max-width: 650px;
+  margin-top: 10px;
+  box-shadow: 0 4px 25px rgba(255, 100, 150, 0.25);
+  animation: fadeInText 2.5s ease-in-out;
+  line-height: 1.7;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💫 ======== MODEL VIEWER GENERAL ======== */
+model-viewer {
+  cursor: pointer;
+  transition: transform 0.4s ease, filter 0.3s ease;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 15px rgba(255, 100, 200, 0.5));
+}
+model-viewer:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 25px rgba(255, 200, 255, 0.9));
+}
+
+/* 🎁 ======== CAJA ======== */
+#caja {
+  z-index: 100;
+  pointer-events: auto;
+  animation: aparecerFlotando 2s ease-out, heartbeat 2s infinite ease-in-out;
+}
+
+@keyframes aparecerFlotando {
+  from { transform: translate(-50%, 100%) scale(0.8); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* 💌 ======== SOBRES ======== */
+model-viewer[id^="sobre"] {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  transition: transform 1.5s ease-out, filter 0.5s;
+  z-index: 999 !important;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 100, 180, 0.6));
+}
+
+model-viewer[id^="sobre"]:hover {
+  filter: drop-shadow(0 0 18px rgba(255, 180, 255, 0.9));
+  transform: scale(1.1);
+}
+
+/* ✨ Animaciones de sobres ✨ */
+.flotando {
+  animation: flotarSuave 3s ease-in-out infinite alternate;
+}
+
+@keyframes flotarSuave {
+  0% {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(-10deg);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 20px)) rotate(10deg);
+  }
+}
+
+/* 📜 ======== HOJA DE INFORMACIÓN ======== */
+.hoja {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: #fffdf9;
+  color: #5a2b47;
+  border-radius: 25px;
+  box-shadow: 0 8px 45px rgba(255, 120, 200, 0.4);
+  width: 75%;
+  max-width: 620px;
+  padding: 45px 35px;
+  opacity: 0;
+  z-index: 999;
+  transition: all 0.5s ease;
+  text-align: center;
+  line-height: 1.7;
+  border: 2px solid rgba(255, 180, 220, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.hoja.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: desplegarHoja 0.6s ease forwards;
+}
+
+@keyframes desplegarHoja {
+  0% {
+    transform: translate(-50%, -50%) rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.hoja h2 {
+  font-family: 'Playfair Display', serif;
+  color: #cf075a;
+  margin-bottom: 15px;
+  font-size: 2.2rem;
+  text-shadow: 0 0 8px rgba(255, 180, 220, 0.5);
+}
+
+.hoja p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.hoja ul {
+  text-align: left;
+  margin-left: 2rem;
+  color: #6b345a;
+}
+
+/* ❌ Botón cerrar */
+.cerrar-hoja {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #cf075a;
+  font-weight: bold;
+  transition: transform 0.3s, color 0.3s;
+}
+.cerrar-hoja:hover {
+  transform: scale(1.3);
+  color: #ff91b5;
+}
+
+/* 💕 Botones (como el de CV o links) */
+.cv-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #cf075a, #ff8ccf);
+  color: white;
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 150, 200, 0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cv-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 200, 255, 0.9);
+}
+
+/* 🦋 Animación suave al abrir sobres */
+@keyframes brillarSobre {
+  0% { filter: drop-shadow(0 0 0px rgba(255,255,255,0)); }
+  50% { filter: drop-shadow(0 0 15px rgba(255, 150, 255, 0.7)); }
+  100% { filter: drop-shadow(0 0 0px rgba(255,255,255,0)); }
+}
+
+model-viewer[id^="sobre"].visible {
+  animation: brillarSobre 1.8s infinite ease-in-out;
+}
+
+/* 🌸 Galería de proyectos */
+.galeria-proyectos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.galeria-proyectos img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 0 12px rgba(255, 200, 250, 0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.galeria-proyectos img:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+}
